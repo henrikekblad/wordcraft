@@ -1627,6 +1627,7 @@ MATH glyphs that reference the same construction now share its immutable variant
 | 2026-10-19 | trivial | Progress log: Latin text in right-to-left lines keeps its order (#2150) |
 | 2026-10-30 | trivial | Progress log: Left and Right step into an equation next to the caret (#4138); readiness estimates unchanged |
 | 2026-12-03 | trivial | Progress log: the math symbols no bundled face covered (∮ ∯ ∰ ∬ ∭, the letter-like symbols, the mathematical alphanumerics) draw from a bundled math symbol face, so the web build shows them instead of missing-glyph boxes (#8597); readiness estimates unchanged |
+| 2026-12-04 | trivial | Progress log: the browser build's font box lists the app's fonts instead of waiting for a font-catalog scan that has no thread to run on there (#8836); readiness estimates unchanged |
 
 > 2026-11-10 · #2454 merged with main's #3984 rule for lines of only in-line pictures: a text box, or a shape holding text, is no picture, so its line keeps the font's descent like a line with text (`layout::tests::textbox_keeps_line_descent`). Picture-only leading, list labels and hidden anchors follow #3984's measurements. Source merge; no new native measurements.
 
