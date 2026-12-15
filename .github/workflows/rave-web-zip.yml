@@ -1,0 +1,52 @@
+# Fork only (henrikekblad/wordcraft, branch rave-v0.21.0-fonts1): rebuilds the temporary
+# wordcraft-web-0.21.0.zip (v0.21.0 with storytold/wordcraft#8611 and storytold/craft-libs#9143,
+# for storytold/wordcraft#10441) that Rave's office image uses until a WordCraft release has both.
+# Same inputs as the official web release (release.yml through craft-common-actions): craft-fonts
+# at the suite's pin, craft-i18n at craft-i18n.rev, trunk 0.21.14. Manual runs only, no secrets.
+name: Rave web zip (fork)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      CARGO_INCREMENTAL: 0
+      CARGO_TERM_COLOR: always
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.100.1
+          targets: wasm32-unknown-unknown
+      - name: Install trunk 0.21.14
+        run: curl -fsSL https://github.com/trunk-rs/trunk/releases/download/v0.21.14/trunk-x86_64-unknown-linux-gnu.tar.gz | sudo tar xz -C /usr/local/bin
+      - name: craft-fonts (release.yml's craft-fonts-ref)
+        run: |
+          git clone --filter=blob:none https://github.com/storytold/craft-fonts craft-fonts
+          git -C craft-fonts checkout b076417b5880bd4154bd22f00695b1d28c6bea83
+      - name: craft-i18n (craft-i18n.rev)
+        run: |
+          git clone --filter=blob:none https://github.com/storytold/craft-i18n craft-i18n
+          git -C craft-i18n checkout "$(cat craft-i18n.rev)"
+      - name: Swap for the wasm link and wasm-opt
+        run: sudo fallocate -l 12G /craft-web-swap && sudo chmod 600 /craft-web-swap && sudo mkswap /craft-web-swap && sudo swapon /craft-web-swap
+      - name: Build and zip
+        env:
+          CRAFT_FONTS_DIR: ${{ github.workspace }}/craft-fonts
+          CRAFT_FONTS_REQUIRED: "1"
+          CRAFT_I18N_DIR: ${{ github.workspace }}/craft-i18n
+          CRAFT_I18N_REQUIRED: "1"
+        run: |
+          packaging/web/package.sh
+          cd dist/release && sha256sum wordcraft-web-*.zip > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wordcraft-web
+          path: |
+            dist/release/wordcraft-web-*.zip
+            dist/release/SHA256SUMS

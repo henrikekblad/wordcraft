@@ -1469,7 +1469,7 @@ dependencies = [
 [[package]]
 name = "craft-font-catalog"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=21804e1e7e523b7d17d6ad6b80d401eee3e14320#21804e1e7e523b7d17d6ad6b80d401eee3e14320"
+source = "git+https://github.com/henrikekblad/craft-libs?rev=ceb76d9950c7e4e58f4ced4c4c61e6920ce56b04#ceb76d9950c7e4e58f4ced4c4c61e6920ce56b04"
 dependencies = [
  "craft-font-os-windows",
  "fontique",
@@ -1504,7 +1504,7 @@ dependencies = [
 [[package]]
 name = "craft-font-os-windows"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=21804e1e7e523b7d17d6ad6b80d401eee3e14320#21804e1e7e523b7d17d6ad6b80d401eee3e14320"
+source = "git+https://github.com/henrikekblad/craft-libs?rev=ceb76d9950c7e4e58f4ced4c4c61e6920ce56b04#ceb76d9950c7e4e58f4ced4c4c61e6920ce56b04"
 dependencies = [
  "windows",
  "windows-registry",
