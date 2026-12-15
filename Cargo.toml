@@ -200,3 +200,12 @@ egui_demo_lib = { git = "https://github.com/storytold/egui.git", rev = "dab3e05b
 egui_inspection = { git = "https://github.com/storytold/egui.git", rev = "dab3e05b3ee4636814834c5d846e12ebcf133dc6" }
 winit = { git = "https://github.com/storytold/winit.git", rev = "60d49bec0ab21a0f085dd0f89587771d42fdeda4" }
 
+
+# Rave's temporary web build (storytold/wordcraft#10441, branch rave-main-8611-fonts1 of
+# henrikekblad/wordcraft): craft-font-catalog with storytold/craft-libs#9143 backported to the rev
+# above, so the web build's font boxes stop saying "Loading fonts...". craft-font-os-windows comes
+# from the same commit so the lock keeps one copy. Not for upstream: drop both once WordCraft pins
+# a craft-libs that has #9143.
+[patch."https://github.com/storytold/craft-libs"]
+craft-font-catalog = { git = "https://github.com/henrikekblad/craft-libs", rev = "33d138c7790e83059e4d8a7daaaede8939f4937d" }
+craft-font-os-windows = { git = "https://github.com/henrikekblad/craft-libs", rev = "33d138c7790e83059e4d8a7daaaede8939f4937d" }
